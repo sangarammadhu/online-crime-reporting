@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback - Online Crime Reporting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f4f8;
+      color: #333;
+    }
+    h1 {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      margin-top: 0;
+      border-bottom: 4px solid #1abc9c;
+    }
+    nav {
+      background-color: #ecf0f1;
+      padding: 10px 0;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #1abc9c;
+    }
+    form {
+      display: inline-block;
+      text-align: left;
+      padding: 25px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, textarea {
+      margin-bottom: 15px;
+      padding: 8px;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    textarea {
+      height: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #1abc9c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #16a085;
+    }
+    .flash-message {
+      color: #27ae60;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Online Crime Reporting System</h1>
+
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('report') }}">Report Crime</a>
+    <a href="{{ url_for('track') }}">Track Report</a>
+    <a href="{{ url_for('contact') }}">Contact Us</a>
+    <a href="{{ url_for('feedback') }}">Feedback</a>
+  </nav>
+
+  <h2>Give Your Feedback</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('feedback') }}">
+    <label for="name">Your Name:</label>
+    <input type="text" name="name" required>
+
+    <label for="feedback">Your Feedback:</label>
+    <textarea name="feedback" required></textarea>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+</body>
+</html>
+
+
+
+
+
+
